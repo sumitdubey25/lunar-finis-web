@@ -11,9 +11,9 @@ import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
 import { ScrollWords } from "@/components/ScrollWords";
 import { ScrollStory } from "@/components/ScrollStory";
-import { MoonShowcase } from "@/components/MoonShowcase";
 import { AppFeatures } from "@/components/AppFeatures";
-import { Learn } from "@/components/Learn";
+import { MoonShowcase } from "@/components/MoonShowcase";
+import { MobileHome } from "@/components/MobileHome";
 
 const pillars = [
   { phase: "crescent" as const, title: "Answer a few questions", body: "See mutual funds that fit your goals." },
@@ -39,106 +39,102 @@ const faqs = [
 
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      <Marquee />
-      <section className="mx-auto max-w-4xl px-5 py-28">
-      <ScrollWords text="Most money apps hide how they make money. We show it first, so you can decide whether to trust our picks." />
-    </section>
+    <>
+      <MobileHome />
 
-    <ScrollStory />
-      {/* Pillars */}
-      <section className="bg-panel">
-        <div className="mx-auto grid max-w-6xl gap-6 px-5 py-16 md:grid-cols-3">
-          {pillars.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.12}>
-              <div className="h-full rounded-2xl border border-line bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-moon/10">
-                <MoonPhase phase={p.phase} />
-                <h2 className="mt-5 font-display text-xl font-semibold">{p.title}</h2>
-                <p className="mt-2 text-muted">{p.body}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <main className="hidden md:block">
+        <Hero />
+        <Marquee />
 
-      {/* Calculator */}
-      <section className="mx-auto max-w-6xl px-5 py-24">
-        <SectionHeading
-          eyebrow="SIP calculator"
-          title="See what a small monthly amount can become"
-          body="Move the sliders to test an amount, a time and a yearly return. It is an illustration, not a promise."
-        />
-        <Reveal className="mt-10" delay={0.1}>
-          <SipCalculator />
-        </Reveal>
-      </section>
-          <AppFeatures />
-      {/* Fund types */}
-      <section className="border-y border-line bg-panel">
-        <div className="mx-auto max-w-6xl px-5 py-24">
-          <SectionHeading
-            eyebrow="Funds, explained"
-            title="Mutual fund words, in plain English"
-            body="New to investing? Here is what the common types mean. This is education, not a recommendation."
-          />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((c, i) => (
-              <Reveal key={c.name} delay={(i % 3) * 0.1}>
-                <div className="h-full rounded-2xl border border-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-moon hover:shadow-lg hover:shadow-moon/10">
-                  <h3 className="font-display text-lg font-semibold">{c.name}</h3>
-                  <p className="mt-2 text-muted">{c.body}</p>
+        <section className="mx-auto max-w-4xl px-5 py-28">
+          <ScrollWords text="Most money apps hide how they make money. We show it first, so you can decide whether to trust our picks." />
+        </section>
+
+        <ScrollStory />
+
+        <section className="bg-panel">
+          <div className="mx-auto grid max-w-6xl gap-6 px-5 py-16 md:grid-cols-3">
+            {pillars.map((p, i) => (
+              <Reveal key={p.title} delay={i * 0.12}>
+                <div className="h-full rounded-2xl border border-line bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-moon/10">
+                  <MoonPhase phase={p.phase} />
+                  <h2 className="mt-5 font-display text-xl font-semibold">{p.title}</h2>
+                  <p className="mt-2 text-muted">{p.body}</p>
                 </div>
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-            <Learn />
-      {/* Night section */}
-      <section className="relative overflow-hidden bg-deep text-white">
-        <Stars />
-        <div className="relative mx-auto max-w-6xl px-5 py-24">
-          <div className="grid items-center gap-12 md:grid-cols-2">
-            <div>
-              <SectionHeading
-                dark
-                eyebrow="You stay in control"
-                title="We help you choose. We never touch your money."
-                body="You approve every SIP directly with the fund house."
-              />
-              <Link
-                href="/how-we-earn"
-                className="mt-8 inline-block font-medium text-[#8FD19A] underline-offset-4 hover:underline"
-              >
-                See how we earn →
-              </Link>
-            </div>
-            <div>
-              <MoonShowcase />
-              <p className="mt-3 text-center text-xs text-white/50">
-                Moon image: NASA/Goddard/Scientific Visualization Studio
-              </p>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-5 py-24">
+          <SectionHeading
+            eyebrow="SIP calculator"
+            title="See what a small monthly amount can become"
+            body="Move the sliders to test an amount, a time and a yearly return. It is an illustration, not a promise."
+          />
+          <Reveal className="mt-10" delay={0.1}>
+            <SipCalculator />
+          </Reveal>
+        </section>
+
+        <AppFeatures />
+
+        <section className="border-y border-line bg-panel">
+          <div className="mx-auto max-w-6xl px-5 py-24">
+            <SectionHeading
+              eyebrow="Funds, explained"
+              title="Mutual fund words, in plain English"
+              body="New to investing? Here is what the common types mean. This is education, not a recommendation."
+            />
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {categories.map((c, i) => (
+                <Reveal key={c.name} delay={(i % 3) * 0.1}>
+                  <div className="h-full rounded-2xl border border-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-moon hover:shadow-lg hover:shadow-moon/10">
+                    <h3 className="font-display text-lg font-semibold">{c.name}</h3>
+                    <p className="mt-2 text-muted">{c.body}</p>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </div>
+        </section>
 
-          <div className="mt-20">
-            <MoneyFlow dark />
+        <section className="relative overflow-hidden bg-deep text-white">
+          <Stars />
+          <div className="relative mx-auto max-w-6xl px-5 py-24">
+            <div className="grid items-center gap-12 md:grid-cols-2">
+              <div>
+                <SectionHeading
+                  dark
+                  eyebrow="You stay in control"
+                  title="We help you choose. We never touch your money."
+                  body="You approve every SIP directly with the fund house."
+                />
+              </div>
+              <div>
+                <MoonShowcase />
+                <p className="mt-3 text-center text-xs text-white/50">
+                  Moon image: NASA/Goddard/Scientific Visualization Studio
+                </p>
+              </div>
+            </div>
+            <div className="mt-20">
+              <MoneyFlow dark />
+            </div>
           </div>
+        </section>
+
+        <section className="mx-auto max-w-3xl px-5 py-24">
+          <SectionHeading eyebrow="Questions" title="The basics, answered" />
+          <Reveal className="mt-8" delay={0.1}>
+            <Faq items={faqs} />
+          </Reveal>
+        </section>
+
+        <div className="-mt-20">
+          <CtaBand />
         </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-5 py-24">
-        <SectionHeading eyebrow="Questions" title="The basics, answered" />
-        <Reveal className="mt-8" delay={0.1}>
-          <Faq items={faqs} />
-        </Reveal>
-      </section>
-
-      <div className="-mt-20">
-        <CtaBand />
-      </div>
-    </main>
+      </main>
+    </>
   );
 }

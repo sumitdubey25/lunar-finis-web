@@ -20,7 +20,7 @@ export function Stars() {
       {stars.map((s, i) => (
         <span
           key={i}
-          className="twinkle absolute rounded-full bg-white"
+          className="twinkle absolute rounded-full bg-[#ffffff]"
           style={{
             left: `${s.x}%`,
             top: `${s.y}%`,

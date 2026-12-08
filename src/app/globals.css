@@ -14,6 +14,57 @@
   --font-body: var(--font-dm-sans), sans-serif;
 }
 
+/* extra colours that are not Tailwind tokens */
+:root {
+  --card: #ffffff;
+  --art-1: #E4EFE1;
+  --art-2: #CFE5D4;
+  --g-moon: #2E6B36;
+  --g-ink: #181D18;
+  --g-muted: #414941;
+  --g-line: #C9D8C6;
+  --g-panel: #E4EFE1;
+}
+
+/* the dark theme */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ground: #0A120D;
+  --color-panel: #111E16;
+  --color-line: #26382D;
+  --color-ink: #E8F2EA;
+  --color-muted: #9DB3A3;
+  --card: #17271E;
+  --art-1: #16261D;
+  --art-2: #0F1C15;
+  --g-moon: #5FB36E;
+  --g-ink: #E8F2EA;
+  --g-muted: #9DB3A3;
+  --g-line: #2E4538;
+  --g-panel: #22362A;
+}
+
+/* white cards become dark cards, and green text becomes light green */
+[data-theme="dark"] .bg-white { background-color: var(--card); }
+[data-theme="dark"] .bg-white\/80 { background-color: color-mix(in srgb, var(--card) 80%, transparent); }
+[data-theme="dark"] .bg-white\/70 { background-color: color-mix(in srgb, var(--card) 70%, transparent); }
+[data-theme="dark"] .bg-white\/50 { background-color: color-mix(in srgb, var(--card) 50%, transparent); }
+[data-theme="dark"] .text-moon,
+[data-theme="dark"] .hover\:text-moon:hover { color: #8FD19A; }
+
+/* smooth fade while switching */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease,
+    fill 0.5s ease,
+    stroke 0.5s ease !important;
+}
+
 html {
   scroll-behavior: smooth;
 }

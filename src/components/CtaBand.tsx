@@ -3,8 +3,8 @@ import { Reveal } from "./Reveal";
 import { Stars } from "./Stars";
 
 export function CtaBand({
-  title = "Ready to find your first SIP?",
-  body = "Answer a few questions. See SIPs that fit. You stay in control.",
+  title = "Don't Just Watch Others Grow — Start Your Investment Journey Now!",
+  body = "Ready To Find Your Perfect SIP?",
 }: {
   title?: string;
   body?: string;

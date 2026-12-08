@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { HeroVisual } from "./HeroVisual";
+import { LOGIN_URL } from "@/lib/links";
 
 const words = "Start your first SIP with confidence".split(" ");
 
@@ -35,7 +36,7 @@ export function Hero() {
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 md:grid-cols-2 md:py-28">
         <div>
-          <motion.span
+          {/* <motion.span
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -43,7 +44,7 @@ export function Hero() {
           >
             <span className="h-2 w-2 animate-pulse rounded-full bg-action" />
             Free to use · We never hold your money
-          </motion.span>
+          </motion.span> */}
 
           <h1 className="mt-6 font-display text-4xl font-semibold leading-tight md:text-6xl">
             {words.map((w, i) => (
@@ -81,20 +82,20 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 1 }}
             className="mt-8 flex flex-wrap items-center gap-4"
           >
-            <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
-              <Link
-                href="#"
-                className="inline-block rounded-full bg-action px-7 py-3.5 font-medium text-white hover:bg-moon"
-              >
-                Get the app
-              </Link>
-            </motion.div>
-            <Link
-              href="/how-we-earn"
-              className="font-medium text-moon underline-offset-4 hover:underline"
-            >
-              How we earn
-            </Link>
+<motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
+  <a
+    href={LOGIN_URL}
+    className="inline-block rounded-full bg-action px-8 py-3.5 font-medium text-white hover:bg-moon"
+  >
+    Login
+  </a>
+</motion.div>
+<Link
+  href="#"
+  className="inline-block rounded-full border border-moon px-7 py-3.5 font-medium text-moon transition hover:bg-moon hover:text-white"
+>
+  Get the app
+</Link>
           </motion.div>
         </div>
 
