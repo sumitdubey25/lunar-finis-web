@@ -10,40 +10,97 @@ function futureValue(monthly: number, years: number, rate: number) {
   return monthly * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
 }
 
-function Slider({
+function Field({
   label,
-  display,
+  hint,
   value,
+  onChange,
   min,
   max,
+  sliderMax,
   step,
-  onChange,
+  prefix,
+  suffix,
+  decimal = false,
+  grouped = false,
 }: {
   label: string;
-  display: string;
+  hint: string;
   value: number;
+  onChange: (v: number) => void;
   min: number;
   max: number;
+  sliderMax: number;
   step: number;
-  onChange: (v: number) => void;
+  prefix?: string;
+  suffix?: string;
+  decimal?: boolean;
+  grouped?: boolean;
 }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const shown =
+    draft ?? (grouped ? value.toLocaleString("en-IN") : String(value));
+
+  function onType(raw: string) {
+    const cleaned = decimal
+      ? raw.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1")
+      : raw.replace(/[^0-9]/g, "");
+    setDraft(cleaned);
+    const n = parseFloat(cleaned);
+    if (!Number.isNaN(n) && n >= min && n <= max) onChange(n);
+  }
+
+  function finish() {
+    if (draft !== null) {
+      const n = parseFloat(draft);
+      if (!Number.isNaN(n)) onChange(Math.min(max, Math.max(min, n)));
+    }
+    setDraft(null);
+  }
+
   return (
     <div>
-      <div className="flex items-baseline justify-between">
+      <div className="flex items-center justify-between gap-4">
         <label className="font-medium">{label}</label>
-        <span className="font-display text-xl font-semibold text-moon">
-          {display}
-        </span>
+        <div className="flex items-center gap-1 rounded-xl border border-line bg-white px-3 py-1.5 focus-within:border-moon focus-within:ring-2 focus-within:ring-moon/20">
+          {prefix && (
+            <span className="font-display text-xl font-semibold text-moon">
+              {prefix}
+            </span>
+          )}
+          <input
+            aria-label={label}
+            inputMode={decimal ? "decimal" : "numeric"}
+            value={shown}
+            onFocus={() => setDraft(String(value))}
+            onChange={(e) => onType(e.target.value)}
+            onBlur={finish}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") e.currentTarget.blur();
+            }}
+            className={`bg-transparent text-right font-display text-xl font-semibold text-moon outline-none ${
+              grouped ? "w-28" : "w-14"
+            }`}
+          />
+          {suffix && (
+            <span className="font-display text-base font-semibold text-moon">
+              {suffix}
+            </span>
+          )}
+        </div>
       </div>
+
       <input
         type="range"
+        aria-label={`${label} slider`}
         min={min}
-        max={max}
+        max={sliderMax}
         step={step}
-        value={value}
+        value={Math.min(Math.max(value, min), sliderMax)}
         onChange={(e) => onChange(Number(e.target.value))}
         className="mt-3 w-full accent-action"
       />
+      <p className="mt-1 text-xs text-muted">{hint}</p>
     </div>
   );
 }
@@ -60,32 +117,40 @@ export function SipCalculator() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-8 rounded-3xl border border-line bg-white p-8">
-        <Slider
+        <Field
           label="Monthly SIP amount"
-          display={`₹${monthly.toLocaleString("en-IN")}`}
+          hint="Type any amount from ₹500 to ₹10,00,000, or drag the slider."
           value={monthly}
-          min={500}
-          max={100000}
-          step={500}
           onChange={setMonthly}
+          min={500}
+          max={1000000}
+          sliderMax={100000}
+          step={500}
+          prefix="₹"
+          grouped
         />
-        <Slider
+        <Field
           label="For how many years"
-          display={`${years} ${years === 1 ? "year" : "years"}`}
+          hint="Type 1 to 40 years, or drag the slider."
           value={years}
-          min={1}
-          max={30}
-          step={1}
           onChange={setYears}
-        />
-        <Slider
-          label="Yearly return you want to test"
-          display={`${rate}%`}
-          value={rate}
-          min={6}
-          max={15}
+          min={1}
+          max={40}
+          sliderMax={30}
           step={1}
+          suffix="yrs"
+        />
+        <Field
+          label="Yearly return you want to test"
+          hint="Type 1 to 20 percent, or drag the slider."
+          value={rate}
           onChange={setRate}
+          min={1}
+          max={20}
+          sliderMax={20}
+          step={0.5}
+          suffix="%"
+          decimal
         />
       </div>
 

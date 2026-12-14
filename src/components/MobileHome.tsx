@@ -13,8 +13,6 @@ import { Reveal } from "./Reveal";
 import { Marquee } from "./Marquee";
 import { Faq } from "./Faq";
 import { Stars } from "./Stars";
-import { StoreButtons } from "./StoreButtons";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/links";
 
 /* Your founder asked for no animation on the first screen.
    Set this to true to animate the first screen as well. */
@@ -248,7 +246,6 @@ export function MobileHome() {
           <div className="mt-7">
             <DownloadButton />
           </div>
-            <StoreButtons className="mt-6" />
         </Intro>
 
         <Intro delay={0.45}>
