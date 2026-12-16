@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Reveal } from "./Reveal";
 import { LegalModal } from "./LegalModal";
 import { privacy, terms } from "@/lib/legal";
@@ -43,33 +43,87 @@ const outlineBtn =
 export function LegalContent() {
   const [active, setActive] = useState("risk");
   const [open, setOpen] = useState<"privacy" | "terms" | null>(null);
+  const [top, setTop] = useState(76);
   const doc = open === "privacy" ? privacy : open === "terms" ? terms : null;
 
+  const barRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const chipRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+
+  // keep the bar right under the real navbar, whatever its height
   useEffect(() => {
-    const els = tabs
-      .map((t) => document.getElementById(t.id))
-      .filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: "-25% 0px -65% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const measure = () => {
+      const h = document.querySelector("header");
+      if (h) setTop(Math.round(h.getBoundingClientRect().height) - 2);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
   }, []);
+
+  // work out which section you are reading
+  useEffect(() => {
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      const line = top + (barRef.current?.offsetHeight ?? 56) + 24;
+      let current = tabs[0].id;
+      for (const t of tabs) {
+        const el = document.getElementById(t.id);
+        if (el && el.getBoundingClientRect().top <= line) current = t.id;
+      }
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) current = tabs[tabs.length - 1].id;
+      setActive(current);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [top]);
+
+  // slide the chip strip so the current chip stays in view
+  useEffect(() => {
+    const strip = stripRef.current;
+    const chip = chipRefs.current[active];
+    if (!strip || !chip) return;
+    strip.scrollTo({
+      left: chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [active]);
 
   return (
     <>
       {/* mobile and tablet: sticky chips */}
-      <div className="sticky top-[76px] z-30 border-b border-line bg-ground/90 backdrop-blur-md lg:hidden">
-        <div className="flex gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div
+        ref={barRef}
+        style={{ top }}
+        className="sticky z-30 border-b border-line bg-ground/95 backdrop-blur-md lg:hidden"
+      >
+        <div
+          ref={stripRef}
+          className="relative flex gap-2 overflow-x-auto px-5 py-3 [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {tabs.map((t) => (
             <a
               key={t.id}
               href={`#${t.id}`}
+              ref={(el) => {
+                chipRefs.current[t.id] = el;
+              }}
               className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                 active === t.id
                   ? "border-moon bg-moon text-white"
@@ -79,6 +133,7 @@ export function LegalContent() {
               {t.label}
             </a>
           ))}
+          <span className="w-6 shrink-0" aria-hidden="true" />
         </div>
       </div>
 
