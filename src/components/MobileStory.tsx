@@ -208,7 +208,7 @@ const steps = [
 
 // Each step holds still for the first 75% of its scroll distance.
 // In the last 25% the phone turns edge-on, swaps its screen, and turns back.
-const HOLD = 0.75;
+const HOLD = 0.35;
 const MAX_ANGLE = 90;
 
 function ease(x: number) {
@@ -273,7 +273,7 @@ export function MobileStory() {
   const Active = steps[active].Screen;
 
   return (
-    <section ref={ref} className="relative h-[360vh] md:hidden">
+    <section ref={ref} className="relative h-[280vh] md:hidden">
       <div className="sticky top-0 flex h-svh flex-col px-5 pt-24">
         <div className="flex items-center justify-between">
           <p className="text-sm font-medium text-moon">How it works</p>
