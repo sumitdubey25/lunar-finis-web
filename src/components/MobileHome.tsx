@@ -1,11 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useSpring,
-} from "motion/react";
+import { motion } from "motion/react";
 import { DownloadButton } from "./DownloadButton";
 import { IPhone } from "./IPhone";
 import { MoonIcon } from "./Logo";
@@ -13,9 +8,10 @@ import { Reveal } from "./Reveal";
 import { Marquee } from "./Marquee";
 import { Faq } from "./Faq";
 import { Stars } from "./Stars";
+import { MobileStory } from "./MobileStory";
 
 /* Your founder asked for no animation on the first screen.
-   Set this to true to animate the first screen as well. */
+   Set this to false to keep the first screen still. */
 const ANIMATE_FIRST_SCREEN = true;
 
 function Intro({
@@ -136,21 +132,6 @@ const features = [
   },
 ];
 
-const steps = [
-  {
-    title: "Verify who you are",
-    body: "Complete your KYC. It takes 12 to 24 hours, and you can explore funds meanwhile.",
-  },
-  {
-    title: "Tell us your plan",
-    body: "Your monthly amount, your comfort with risk and how long you plan to invest.",
-  },
-  {
-    title: "Start with the fund house",
-    body: "See SIPs that fit you, check the details, and approve directly with the fund house.",
-  },
-];
-
 const faqs = [
   {
     q: "What is a SIP?",
@@ -165,51 +146,6 @@ const faqs = [
     a: "Never. Your SIP payment goes from your bank to the fund house, and your units sit in your own folio there.",
   },
 ];
-
-/* ---------- steps with a line that draws as you scroll ---------- */
-
-function Steps() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 75%", "end 60%"],
-  });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
-
-  return (
-    <div ref={ref} className="relative mt-7 pl-7">
-      <div className="absolute left-0 top-0 h-full w-0.5 bg-line" />
-      <motion.div
-        style={{ scaleY }}
-        className="absolute left-0 top-0 h-full w-0.5 origin-top bg-action"
-      />
-      <ol className="space-y-8">
-        {steps.map((s, i) => (
-          <li key={s.title} className="relative">
-            <motion.span
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ type: "spring", stiffness: 260, damping: 16 }}
-              className="absolute -left-[45px] top-0 flex h-9 w-9 items-center justify-center rounded-full bg-moon font-display text-base font-semibold text-white"
-            >
-              {i + 1}
-            </motion.span>
-            <motion.div
-              initial={{ opacity: 0, x: 24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <h3 className="font-display text-lg font-semibold">{s.title}</h3>
-              <p className="mt-1.5 text-muted">{s.body}</p>
-            </motion.div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
 
 /* ---------- the page ---------- */
 
@@ -305,16 +241,10 @@ export function MobileHome() {
         </div>
       </section>
 
-      {/* 4. three steps */}
-      <section className="px-5 pt-14">
-        <Reveal>
-          <p className="text-sm font-medium text-moon">How it works</p>
-          <h2 className="mt-2 font-display text-[28px] font-semibold leading-tight">
-            Start in 3 steps
-          </h2>
-        </Reveal>
-        <Steps />
-      </section>
+      {/* 4. how it works: pinned scroll story */}
+      <div className="mt-14">
+        <MobileStory />
+      </div>
 
       {/* 5. fund types, two rows drifting in opposite directions */}
       <div className="mt-14">

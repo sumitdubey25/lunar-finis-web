@@ -5,7 +5,13 @@ import { useEffect, useState } from "react";
 const W = 300;
 const H = 620;
 
-export function IPhone({ children }: { children: React.ReactNode }) {
+export function IPhone({
+  children,
+  reserve = 140,
+}: {
+  children: React.ReactNode;
+  reserve?: number;
+}) {
   const [s, setS] = useState(1);
 
   useEffect(() => {
@@ -13,13 +19,13 @@ export function IPhone({ children }: { children: React.ReactNode }) {
       setS(
         Math.max(
           0.6,
-          Math.min(1, (window.innerHeight - 140) / H, (window.innerWidth - 40) / W)
+          Math.min(1, (window.innerHeight - reserve) / H, (window.innerWidth - 40) / W)
         )
       );
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
-  }, []);
+  }, [reserve]);
 
   return (
     <div className="mx-auto" style={{ width: W * s, height: H * s }}>
