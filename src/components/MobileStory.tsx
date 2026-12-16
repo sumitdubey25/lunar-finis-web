@@ -5,6 +5,7 @@ import {
   AnimatePresence,
   motion,
   useMotionValueEvent,
+  useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
@@ -203,57 +204,26 @@ const steps = [
   },
 ];
 
-/* ---------- the card stack ---------- */
+/* ---------- the 3D turn ---------- */
 
 // Each step holds still for the first 75% of its scroll distance.
-// In the last 25% the next card slides up over the current one.
+// In the last 25% the phone turns edge-on, swaps its screen, and turns back.
 const HOLD = 0.75;
+const MAX_ANGLE = 90;
 
 function ease(x: number) {
   const c = Math.max(0, Math.min(1, x));
   return c * c * (3 - 2 * c);
 }
 
-// scroll progress (0 to 1) -> position along the steps (0 to 3)
-function stackPos(v: number) {
+function turn(v: number) {
   const q = Math.min(Math.max(v, 0), 1) * steps.length;
   const i = Math.min(steps.length - 1, Math.floor(q));
   const f = Math.min(1, q - i);
-  if (i >= steps.length - 1) return steps.length - 1;
-  return i + ease((f - HOLD) / (1 - HOLD));
-}
-
-function StackLayer({
-  index,
-  pos,
-  children,
-}: {
-  index: number;
-  pos: MotionValue<number>;
-  children: React.ReactNode;
-}) {
-  // d < 0: the card is still arriving. d >= 0: it is on top or behind.
-  const y = useTransform(pos, (p) => {
-    const d = p - index;
-    return d < 0 ? `${Math.min(110, -d * 105)}%` : `${-16 * d}px`;
-  });
-  const scale = useTransform(pos, (p) => {
-    const d = p - index;
-    return d <= 0 ? 1 : 1 - 0.06 * d;
-  });
-  const opacity = useTransform(pos, (p) => {
-    const d = p - index;
-    return d <= 0 ? 1 : Math.max(0, 1 - 0.45 * d);
-  });
-
-  return (
-    <motion.div
-      style={{ y, scale, opacity, zIndex: index }}
-      className="absolute inset-0 origin-top overflow-hidden rounded-t-[26px] border-t border-line bg-ground shadow-[0_-10px_24px_rgba(0,0,0,0.10)]"
-    >
-      {children}
-    </motion.div>
-  );
+  if (i >= steps.length - 1) return { shown: steps.length - 1, angle: 0 };
+  const g = ease((f - HOLD) / (1 - HOLD));
+  const angle = g < 0.5 ? g * 2 * MAX_ANGLE : (g - 1) * 2 * MAX_ANGLE;
+  return { shown: g < 0.5 ? i : i + 1, angle };
 }
 
 function Segment({
@@ -280,21 +250,27 @@ function Segment({
 
 export function MobileStory() {
   const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
-  const [top, setTop] = useState(0);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
   });
 
-  const pos = useTransform(scrollYProgress, stackPos);
-
-  useMotionValueEvent(pos, "change", (p) => {
-    setActive(Math.min(steps.length - 1, Math.round(p)));
-    setTop(Math.min(steps.length - 1, Math.max(0, Math.ceil(p - 0.0001))));
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    setActive(turn(v).shown);
   });
 
+  const rotateY = useTransform(scrollYProgress, (v) =>
+    reduce ? 0 : turn(v).angle
+  );
+  const scale = useTransform(rotateY, (a) => 1 - 0.1 * (Math.abs(a) / MAX_ANGLE));
+  const chipOpacity = useTransform(rotateY, (a) =>
+    Math.max(0, 1 - Math.abs(a) / 45)
+  );
   const glowX = useTransform(scrollYProgress, [0, 1], ["-25%", "25%"]);
+
+  const Active = steps[active].Screen;
 
   return (
     <section ref={ref} className="relative h-[360vh] md:hidden">
@@ -337,21 +313,21 @@ export function MobileStory() {
           />
 
           <div className="relative">
-            <IPhone reserve={330}>
-              <div className="relative h-full">
-                {steps.map((s, k) =>
-                  k <= top ? (
-                    <StackLayer key={s.title} index={k} pos={pos}>
-                      <div className="pt-1">
-                        <s.Screen />
-                      </div>
-                    </StackLayer>
-                  ) : null
-                )}
-              </div>
-            </IPhone>
+            <motion.div
+              style={{ rotateY, scale, transformPerspective: 1000 }}
+              className="relative"
+            >
+              <IPhone reserve={330}>
+                <div key={active} className="h-full">
+                  <Active />
+                </div>
+              </IPhone>
+            </motion.div>
 
-            <div className="pointer-events-none absolute -right-3 top-20">
+            <motion.div
+              style={{ opacity: chipOpacity }}
+              className="pointer-events-none absolute -right-3 top-20"
+            >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active}
@@ -364,7 +340,7 @@ export function MobileStory() {
                   {steps[active].chip}
                 </motion.div>
               </AnimatePresence>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
