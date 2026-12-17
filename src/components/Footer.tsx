@@ -48,7 +48,7 @@ function Socials() {
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-line bg-panel pb-24 md:pb-0">
+    <footer className="mt-10 border-t border-line bg-panel pb-24 md:mt-24 md:pb-0">
       {/* mobile */}
       <div className="px-5 py-8 md:hidden">
         <p className="text-sm text-muted">

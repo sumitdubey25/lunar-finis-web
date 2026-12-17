@@ -151,7 +151,7 @@ const faqs = [
 
 export function MobileHome() {
   return (
-    <main className="pb-28 md:hidden">
+    <main className="md:hidden">
       {/* 1. app install strip */}
       <div className="mt-3 flex items-center gap-3 border-y border-line bg-panel px-5 py-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-moon text-white">
@@ -288,17 +288,9 @@ export function MobileHome() {
             Download the app, answer a few questions, and see SIPs that fit
             you.
           </p>
-          <div className="relative mt-7">
-            <motion.span
-              aria-hidden="true"
-              className="absolute inset-0 rounded-full bg-action"
-              animate={{ scale: [1, 1.12], opacity: [0.55, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
-            />
-            <div className="relative">
-              <DownloadButton />
-            </div>
-          </div>
+          <div className="mt-7">
+  <DownloadButton />
+</div>
         </div>
       </motion.section>
     </main>

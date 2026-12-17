@@ -27,7 +27,7 @@ export function MobileStickyCta() {
           animate={{ y: 0 }}
           exit={{ y: 110 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ground/95 px-4 pt-3 backdrop-blur-md md:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 flex justify-center border-t border-line bg-ground/95 px-4 pt-3 backdrop-blur-md md:hidden"
           style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
         >
           <DownloadButton size="sm" />
