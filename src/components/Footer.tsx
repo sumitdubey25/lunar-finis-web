@@ -29,14 +29,20 @@ function Socials() {
           <path d="M3.5 7.5l8.5 6 8.5-6" />
         </svg>
       </Link>
-      <a href="https://x.com/lunarfinis" target="_blank" rel="noopener noreferrer" aria-label="Lunar Finis on X" className={cls}>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-          <path d="M4.5 4.5l15 15M19.5 4.5l-15 15" />
-        </svg>
-      </a>
+        <a
+          href="https://twitter.com/lunarfinis"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Lunar Finis on Twitter"
+          className={cls}
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+          </svg>
+        </a>
       <a href="https://www.linkedin.com/company/lunarfinis/" target="_blank" rel="noopener noreferrer" aria-label="Lunar Finis on LinkedIn" className={cls}>
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="3.5" fill="currentColor" />
+          <rect x="3" y="3" width="18" height="20" rx="3.5" fill="currentColor" />
           <text x="12" y="17" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--card)">
             in
           </text>
